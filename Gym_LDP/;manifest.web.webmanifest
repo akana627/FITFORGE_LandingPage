@@ -1,0 +1,6 @@
+{
+  "icon": [
+    { "src": "/img/group192.png", "type": "image/png", "size": "192*192" },
+    { "src": "/img/group512.png", "type": "image/png", "size": "512*512" }
+  ]
+}

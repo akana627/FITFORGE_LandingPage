@@ -1,0 +1,319 @@
+/*
+
+-----01 TYPEGRAPHY SYSTEM  排印系統
+
+--FONT SIZE SYSTEM (px)
+10 / 12 / 14 / 16 / 18 / 20 / 24 / 30 / 36 / 44 / 52 / 62 / 74 / 86 / 98
+
+--font weights:
+默認: 400
+中等: 500
+辦粗體: 600
+粗體: 700
+--line heights:
+默認 : 1 
+小: 1.05
+中: 1.2
+段落默認: 1.6 
+大:1.8
+
+-字母間距: 
+-0.5px
+0.75px
+
+
+
+---02 COLORS 
+
+--Primary: #e67e22 
+--Tints:
+#fdf2e9
+#fae5d3
+#eb984e
+--shades:
+#cf711f
+#45260a
+
+--Accents
+--Grays
+#888
+#767676 (白色最輕的等級)(lightest Grey on #fff) 
+#6f6f6f(最淺的灰色 allowed on #fdf2e9)("")
+#555 
+#333
+
+---05 SHADOWS
+0 2.4rem 4.8rem rgba(0, 0, 0, 0.075);
+---06 BORDERS-RADIUS
+默認 :9px
+中等:11px
+
+---07 WHITESPACE
+
+ SPACING SYSTEM (px)
+ 2 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80 / 96 / 128
+
+*/
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  /* font-size: 10px;*/
+  /*10px /16px = 0.625=>62.5%*/
+  /*用戶瀏覽器字體大小設置百分比*/
+  font-size: 62.5%;
+  overflow-x: hidden;
+
+  /* 滾動
+  可能無法在Safari上執行⬇️
+  scroll-behavior: smooth; */
+}
+
+body {
+  font-family: "Rubik", sans-serif;
+  line-height: 1;
+  font-weight: 400;
+  color: #555;
+
+  /* 這只在沒有任何相對於body絕對定位時才起作用 */
+  overflow-x: hidden;
+}
+
+/**************************/
+/*通用組件 (可重用的代碼)*/
+/**************************/
+
+/* ----可重用居中容器(導出)---- */
+
+.container {
+  /* 1140px */
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 3.2rem;
+}
+
+/* ----可重用網格grid(導出)---- */
+.grid {
+  display: grid;
+  column-gap: 6.4rem;
+  row-gap: 9.6rem;
+  /* margin-bottom: 9.6rem; */
+}
+
+/* .grid:last-child {
+  margin-bottom: 0;
+} */
+/* 
+****用來看哪些有套用-判斷為父元素中grid的位置******
+.grid {
+  outline: 2px dashed red;
+}
+.grid:not(:last-child) {
+  background-color: rgba(255, 0, 0, 0.1); 
+} */
+/* .grid:last-child {
+  outline: 2px dashed blue;
+} */
+/***** ⬇我們只會添加它，如果他不是最後一個孩子*****/
+.grid:not(:last-child) {
+  margin-bottom: 9.6rem;
+}
+/* ******⬆️ */
+.grid--2-cols {
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid--3-cols {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid--4-cols {
+  grid-template-columns: repeat(4, 1fr);
+}
+/* .grid--5-cols {
+  grid-template-columns: repeat(5, 1fr);
+} */
+
+.grid--center-v {
+  align-items: center;
+}
+
+.heading-primary,
+.heading-secondary,
+.heading-tertiary {
+  font-weight: 700;
+  color: #333;
+  /* color: #45260a; */
+  /* color: #343a40; */
+  letter-spacing: -0.5px;
+}
+.heading-primary {
+  font-size: 5.2rem;
+  line-height: 1.05;
+  margin-bottom: 3.2rem;
+  /* white-space: nowrap; */
+}
+
+.heading-secondary {
+  font-size: 4.4rem;
+  line-height: 1.2;
+  margin-bottom: 9.6rem;
+}
+
+.heading-tertiary {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-bottom: 3.2rem;
+}
+
+.subtitle {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #eb984e;
+
+  margin-bottom: 1.6rem;
+  letter-spacing: 0.75px;
+}
+.subheading {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #cf711f;
+  text-transform: uppercase;
+  margin-bottom: 1.6rem;
+  letter-spacing: 0.75px;
+}
+
+.btn,
+.btn:link,
+.btn:visited {
+  display: inline-block;
+
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 2rem;
+  padding: 1.6rem 3.2rem;
+  border-radius: 9px;
+
+  /* Only necessary for .btn */
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  /* 把"過渡"放在原始的狀態 */
+  /* transition: background-color 0.3s; */
+  transition: all 0.3s;
+}
+.btn--full:link,
+.btn--full:visited {
+  background-color: #e67e22;
+  color: #fff;
+}
+
+.btn--full:hover,
+.btn--full:active {
+  background-color: #cf711f;
+}
+
+.btn--outline:link,
+.btn--outline:visited {
+  background-color: #fff;
+  color: #555;
+}
+
+.btn--outline:hover,
+.btn--outline:active {
+  background-color: #fdf2e9;
+  /* border: 3px solid #fff; */
+  /* 技巧 -在裡面加邊框*/
+  /* 加上inset陰影基本上會被添加到元素內部  */
+
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.btn--form {
+  background-color: #45260a;
+  color: #fdf2e9;
+  align-self: end;
+  padding: 1.2rem;
+}
+
+.btn--form:hover {
+  background-color: #fff;
+  color: #555;
+}
+
+.link:link,
+.link:visited {
+  display: inline-block;
+  color: #e67e22;
+  text-decoration: none;
+  /* 使用當前文本的顏色currentColor */
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: all 0.3s;
+}
+
+.link:hover,
+.link:active {
+  color: #cf711f;
+  border-bottom: 1px solid transparent;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.list-item {
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  line-height: 1.2;
+}
+/* 焦點樣式--表單按鈕全局重製 */
+*:focus {
+  outline: none;
+  /* outline: 4px dotted #e67e22; */
+  /* outline-offset: 8px; */
+  box-shadow: 0 0 0 0.8rem rgba(230, 125, 34, 0.5);
+}
+.list-icon {
+  width: 3rem;
+  height: 3rem;
+  color: #e67e22;
+}
+
+/* helper class/setting classes  */
+.margin-right-sm {
+  margin-right: 1.6rem !important;
+}
+.margin-bottom-md {
+  margin-bottom: 4.8rem !important;
+}
+.center-text {
+  text-align: center;
+}
+
+strong {
+  font-weight: 500;
+}
+
+/* .test {
+  background-color: red; */
+/* width: 1000px; */
+/* max-width: 1000px; */
+/*如果容器寬度>指定的最大寬度，則元素的寬度=最大寬度指定值*/
+/*如果容器寬度<指定的max-width，那麼元素的寬度將是容器元素寬度的100%元素的寬度將是容器元素寬度的100%*/
+
+/* max-width: 50rem;
+  / 1rem =16px ->50rem=800px/
+  padding: 4rem;
+  font-size: 2rem;
+  color: #fff;
+} */
